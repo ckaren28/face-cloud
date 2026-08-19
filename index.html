@@ -10,7 +10,10 @@
     <div id="app">
       <canvas id="three-canvas"></canvas>
       <video id="video" playsinline autoplay muted></video>
-      <div id="status">initializing...</div>
+      <div id="controls">
+        <button id="camera-btn" type="button">turn on the camera</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
