@@ -3,18 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>face cloud</title>
+    <title>Face cloud</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <div id="app">
       <canvas id="three-canvas"></canvas>
       <video id="video" playsinline autoplay muted></video>
+      <button id="about-btn" type="button" aria-expanded="false" aria-controls="about">about</button>
+      <aside id="about" hidden>
+        <a class="back" href="/projects/tech">&larr; lab</a>
+        <h1>face cloud</h1>
+        <section>
+          <h2>context</h2>
+          <p>An experiment in computer vision in the browser. Your webcam feed runs through MediaPipe's face landmarker, which finds 478 points on your face, and Three.js draws them as a glowing point cloud. It all runs on your device; no video is sent anywhere.</p>
+        </section>
+        <section>
+          <h2>tested</h2>
+          <p>Can 478 face landmarks from a webcam render as a glowing point cloud in real time, in the browser?</p>
+        </section>
+        <section>
+          <h2>decisions</h2>
+          <p><b>Points, not a mesh.</b> A mesh reads as a 3D scan. Points keep the face legible but turn it into something closer to a portrait made of light.</p>
+          <p><b>Additive blending.</b> Where points overlap, around the eyes and lips, they add up to brighter light on their own, so no region needs hand tuning.</p>
+          <p><b>Two loops.</b> Detection only runs on new video frames; drawing runs every frame and eases each point toward its latest position, so the cloud stays smooth when detection is slower.</p>
+        </section>
+        <section>
+          <h2>learned</h2>
+          <p>The empty state matters as much as the effect: with no face in frame the canvas needs something to do, or it reads as broken.</p>
+        </section>
+        <p class="meta">MediaPipe &middot; Three.js &middot; WebGL &middot; <a href="https://github.com/ckaren28/face-cloud">code</a></p>
+      </aside>
       <div id="controls">
         <button id="camera-btn" type="button">turn on the camera</button>
         <p id="status" role="status" aria-live="polite"></p>
       </div>
     </div>
     <script type="module" src="/src/main.js"></script>
+    <script>
+      const btn = document.getElementById('about-btn');
+      const panel = document.getElementById('about');
+      btn.addEventListener('click', () => {
+        const open = panel.hidden;
+        panel.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'close' : 'about';
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) btn.click(); });
+    </script>
   </body>
 </html>
